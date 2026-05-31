@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soumya Agarwal - Interactive Resume</title>
+    <style>
+        /* --- Root Variables & Theme --- */
+        :root {
+            --primary-color: #0f172a; /* Deep Dark Blue */
+            --secondary-color: #2563eb; /* Royal Blue Accent */
+            --bg-light: #f8fafc; /* Crisp Light Background */
+            --text-dark: #334155; /* Soft Charcoal for Text */
+            --text-light: #ffffff;
+            --border-color: #e2e8f0;
+            --sidebar-width: 320px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- Main Layout Container --- */
+        .container {
+            display: flex;
+            margin-top: 60px; /* Space for fixed navbar */
+            flex: 1;
+        }
+
+        /* --- Left Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #ffffff;
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 60px;
+            bottom: 0;
+            left: 0;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .profile-img-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            border: 4px solid var(--secondary-color);
+        }
+
+        .sidebar h1 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar subtitle {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-info {
+            width: 100%;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-item a {
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            word-break: break-all;
+        }
+
+        .contact-item a:hover {
+            color: var(--secondary-color);
+        }
+
+        .contact-icon {
+            margin-right: 10px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        /* --- Right Main Section --- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 3rem;
+            width: calc(100% - var(--sidebar-width));
+            max-width: 1000px;
+        }
+
+        .section {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 6px rgba(15, 23, 42, 0.02);
+            scroll-margin-top: 80px; /* Offset for smooth scroll positioning */
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Work Experience & Education Timeline Styles */
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-role {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .timeline-org {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .timeline-details {
+            list-style-type: none;
+        }
+
+        .timeline-details li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.25rem;
+            font-size: 0.95rem;
+        }
+
+        .timeline-details li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Project Card Styles */
+        .project-card {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .project-title {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Interactive Skills Filter Styles */
+        .filter-buttons {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-btn {
+            background-color: #e2e8f0;
+            color: var(--text-dark);
+            border: none;
+            padding: 0.5rem 1.25rem;
+            margin-right: 0.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-badge {
+            background-color: #f1f5f9;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding: 2rem;
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 1.5rem;
+            }
+            .navbar {
+                justify-content: center;
+                padding: 0 1rem;
+            }
+            .navbar a {
+                margin: 0 0.75rem;
+                font-size: 0.85rem;
+            }
+            .timeline-header {
+                flex-direction: column;
+            }
+            .timeline-date {
+                margin-top: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+    </nav>
+
+    <div class="container">
+        
+        <aside class="sidebar">
+            <div class="profile-img-placeholder">SA</div>
+            <h1>Soumya Agarwal</h1>
+            <subtitle>CA Intermediate | CFA Level 1</subtitle>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-icon">✉</span>
+                    <a href="mailto:agarwalsoumya2005@gmail.com">agarwalsoumya2005@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <a href="tel:+919636770936">+91 9636770936</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>Jodhpur, Rajasthan</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="experience" class="section">
+                <h2 class="section-title">Work Experience</h2>
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-role">Article Assistant</div>
+                            <div class="timeline-org">R.P. Mundra & Co.</div>
+                        </div>
+                        <div class="timeline-date">May 2025 - Present | Jodhpur</div>
+                    </div>
+                    <ul class="timeline-details">
+                        <li><strong>Auditing & Assurance:</strong> Executed statutory audits for over 30 clients spanning construction, trading, manufacturing, and logistics sectors, ensuring thorough compliance with accounting standards and regulatory frameworks.</li>
+                        <li>Conducted detailed tax audits under Section 44AB of the Income Tax Act, including rigorous verification of books of accounts, financial data reconciliation, and precise preparation of Forms 3CA/3CB and 3CD.</li>
+                        <li>Led internal audit engagements for a prominent BSE/NSE-listed corporate entity with an annual turnover exceeding 1,200 Crores; evaluated internal control structures, identified operational risks, and executed process walkthroughs.</li>
+                        <li><strong>Taxation:</strong> Prepared and filed complex income tax returns for individuals, trusts, and partnership firms, strategically optimizing tax liabilities through targeted application of deductions.</li>
+                        <li>Ensured timely and absolute compliance with Professional Tax regulations across diverse client accounts, maintaining meticulous documentation according to state-specific statutory requirements.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="education" class="section">
+                <h2 class="section-title">Education</h2>
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-role">CFA Level 1</div>
+                            <div class="timeline-org">CFA Institute</div>
+                        </div>
+                        <div class="timeline-date">Feb 2026</div>
+                    </div>
+                    <ul class="timeline-details">
+                        <li><strong>Score:</strong> 1845 / 1900 | Cleared</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-role">CA Intermediate (First Attempt)</div>
+                            <div class="timeline-org">ICAI (Institute of Chartered Accountants of India)</div>
+                        </div>
+                        <div class="timeline-date">Jan 2025</div>
+                    </div>
+                    <ul class="timeline-details">
+                        <li><strong>Score:</strong> 351 / 600 | Exemption in 3 Papers</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-role">CA Foundation</div>
+                            <div class="timeline-org">ICAI</div>
+                        </div>
+                        <div class="timeline-date">Jan 2024</div>
+                    </div>
+                    <ul class="timeline-details">
+                        <li><strong>Score:</strong> 335 / 400 | Exemption in all Subjects</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-role">Class XII (CBSE)</div>
+                            <div class="timeline-org">Central Academy School</div>
+                        </div>
+                        <div class="timeline-date">Mar 2023</div>
+                    </div>
+                    <ul class="timeline-details">
+                        <li><strong>Score:</strong> 476 / 500 (95.2%) | <strong>School Rank 1</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="projects" class="section">
+                <h2 class="section-title">Projects & Deep Dives</h2>
+                <div class="project-card">
+                    <div class="project-title">Corporate Health & Financial Statement Analysis</div>
+                    <p style="font-size: 0.95rem; color: var(--text-dark);">
+                        Conducted an independent deep-dive analysis researching corporate health through extensive studies of research reports and financial statements. Formulated modeling assumptions to project long-term financial operational viability.
+                    </p>
+                </div>
+            </section>
+
+            <section id="skills" class="section">
+                <h2 class="section-title">Skills & Certifications</h2>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterSkills('all')">All</button>
+                    <button class="filter-btn" onclick="filterSkills('advanced')">Advanced</button>
+                    <button class="filter-btn" onclick="filterSkills('intermediate')">Intermediate</button>
+                </div>
+
+                <div class="skills-grid" id="skills-container">
+                    <div class="skill-badge" data-level="advanced">MS Excel</div>
+                    <div class="skill-badge" data-level="advanced">Financial Modeling (CFA Institute)</div>
+                    <div class="skill-badge" data-level="advanced">Statutory & Tax Auditing</div>
+                    <div class="skill-badge" data-level="advanced">MS Word</div>
+                    <div class="skill-badge" data-level="advanced">Google Sheets</div>
+                    
+                    <div class="skill-badge" data-level="intermediate">Power BI (Working Knowledge)</div>
+                    <div class="skill-badge" data-level="intermediate">Mutual Fund Distributor (NISM-Series-V-A)</div>
+                    <div class="skill-badge" data-level="intermediate">Corporate Financial Research</div>
+                    <div class="skill-badge" data-level="intermediate">MS PowerPoint</div>
+                    <div class="skill-badge" data-level="intermediate">Google Slides</div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function filterSkills(level) {
+            // Update active state on button elements
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter functionality logic
+            const skills = document.querySelectorAll('.skill-badge');
+            skills.forEach(skill => {
+                if (level === 'all') {
+                    skill.style.display = 'block';
+                } else {
+                    if (skill.getAttribute('data-level') === level) {
+                        skill.style.display = 'block';
+                    } else {
+                        skill.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
